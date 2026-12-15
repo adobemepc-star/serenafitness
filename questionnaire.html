@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080a08">
+<title>Serena Fitness · Votre avis compte</title>
+<style>
+@font-face{font-family:T;src:url(titre.woff)}
+@font-face{font-family:P;src:url(texte.woff)}
+:root{--or:#f6a015;--gn:#94c144;--bg:#080a08}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:#fff;font-family:P,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+#app{position:relative;width:100%;max-width:520px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 2.2dvh) 22px calc(env(safe-area-inset-bottom) + 2.5dvh)}
+.scr.on{display:flex}
+.fond{position:absolute;inset:0;z-index:0;pointer-events:none;transition:none}
+.g1{background:radial-gradient(120% 55% at 50% 0,#28320f 0,transparent 70%)}
+.g2{background:radial-gradient(120% 55% at 50% 0,#5a3a0c 0,transparent 70%)}
+#head{position:absolute;left:22px;right:22px;top:calc(env(safe-area-inset-top) + 2.2dvh);z-index:5;display:none}
+#head.on{display:block}
+.barre{display:flex;align-items:center;height:48px}
+.manch{display:flex;align-items:center;gap:3px}
+.manch.d{flex-direction:row-reverse}
+.col{width:9px;height:36px;border-radius:4px;background:#79807a;flex:none}
+.tige{flex:1;height:8px;border-radius:4px;background:#bfc5bd;margin:0 2px}
+.p{width:10px;border-radius:3px;flex:none;animation:poser .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes poser{from{transform:scaleY(1.9);opacity:.3}}
+.barre.tr{animation:tremble .45s}
+@keyframes tremble{20%{transform:translateY(-7px)}40%{transform:translateY(5px)}60%{transform:translateY(-3px)}}
+.ligne{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font:800 12px P,sans-serif;color:#9a9a92}
+#msg{color:var(--gn);font-size:13px}
+#msg.pop{animation:msgpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes msgpop{from{transform:scale(1.5);opacity:0}}
+.hautq{padding-top:calc(48px + 4.5dvh);position:relative;z-index:2;flex:none}
+.titre{font:clamp(30px,9.3vw,46px)/1.1 T,sans-serif;text-shadow:0 2px 14px #000a;position:relative;z-index:2}
+.titre .w{display:inline-block;margin-right:.26em;opacity:0;animation:mot .3s cubic-bezier(.2,1.5,.4,1) calc(.05s + var(--i)*.09s) both}
+@keyframes mot{from{transform:scale(1.4);opacity:0}to{opacity:1}}
+.sous{font:700 13px P,sans-serif;color:#b9b6ae;margin-top:7px;position:relative;z-index:2;opacity:0;animation:fond .4s .5s both}
+@keyframes fond{to{opacity:1}}
+canvas.obj{position:absolute;pointer-events:none;z-index:1;opacity:0;animation:objin .55s cubic-bezier(.2,1.5,.4,1) .15s both}
+@keyframes objin{from{transform:scale(.1);opacity:0}to{opacity:var(--o,.85)}}
+.opts{position:relative;z-index:3;display:flex;flex-direction:column;gap:1.3dvh;margin-top:3.4dvh;flex:none}
+.opt{font:700 clamp(17px,2.9dvh,24px) P,sans-serif;color:#fff;text-align:left;width:100%;height:clamp(46px,8.1dvh,76px);padding:0 24px;border-radius:26px;border:2px solid #ffffff37;background:#ffffff18;opacity:0;animation:rebond .5s cubic-bezier(.2,1.5,.4,1) calc(.4s + var(--j)*.08s) both;position:relative;cursor:pointer}
+@keyframes rebond{from{transform:translateY(70px);opacity:0}to{opacity:1}}
+.opt.sel{background:var(--c,var(--gn));border-color:transparent;color:#10140a;animation:rebond 0s both,pulse .3s}
+.opt.sel::after{content:"";position:absolute;right:22px;top:50%;width:11px;height:20px;border:solid #10140a;border-width:0 5px 5px 0;transform:translateY(-62%) rotate(45deg)}
+.opt.out{animation:chute .35s ease-in forwards}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes chute{to{transform:translateY(80px);opacity:0}}
+.q2 .opt.sel{--c:var(--or)}
+.six .opt{height:clamp(38px,6.4dvh,64px);font-size:clamp(16px,2.6dvh,22px)}.six .opts{gap:.9dvh;margin-top:2dvh}
+.btn{font:900 clamp(26px,4.4dvh,40px) T,sans-serif;letter-spacing:.02em;border:0;border-radius:60px;height:clamp(54px,9dvh,86px);width:100%;cursor:pointer;color:#14200a;background:var(--gn);display:block}
+.btn.or{background:var(--or);color:#140a00}
+.btn:disabled{opacity:.35}
+.btn.press{animation:pulse .3s}
+.lien{display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;font:800 clamp(16px,2.8dvh,22px) P,sans-serif;border-radius:36px;height:clamp(52px,9.5dvh,92px);width:100%;opacity:0;animation:rebond .5s cubic-bezier(.2,1.5,.4,1) calc(.7s + var(--j)*.2s) both}
+.l1{background:#fff;color:#141414}.l2{background:var(--or);color:#140a00}.l3{border:3px solid var(--gn);color:#fff}
+.lien svg{width:26px;height:26px;flex:none}
+/* accueil */
+#acc{align-items:center;text-align:center}
+#acc .logo{width:min(66%,290px);margin-top:calc(4dvh + 150px);opacity:0;animation:logoin .6s cubic-bezier(.2,1.6,.4,1) .1s both}
+@keyframes logoin{from{transform:scale(.2);opacity:0}to{opacity:1}}
+#acc h1{font:clamp(54px,15.5vw,80px)/.95 T,sans-serif;margin-top:2.4dvh;position:relative;z-index:2}
+#acc h1 span{display:block;opacity:0;animation:slam .35s cubic-bezier(.2,1.4,.4,1) both}
+#acc h1 span:first-child{color:var(--or);animation-delay:.45s}#acc h1 span:last-child{animation-delay:.65s}
+@keyframes slam{from{transform:scale(2.2);opacity:0}to{opacity:1}}
+#acc p{font:700 clamp(14px,2.4dvh,20px) P,sans-serif;color:#aaa8a0;margin-top:1.6dvh;opacity:0;animation:fond .5s 1s both}
+#acc .btn{margin-top:auto;position:relative;z-index:3;opacity:0;animation:rebond .5s cubic-bezier(.2,1.5,.4,1) 1.1s both}
+#acc .btn.or{animation:rebond .5s cubic-bezier(.2,1.5,.4,1) 1.1s both,vie 1.6s ease-in-out 1.7s infinite}
+@keyframes vie{50%{transform:scale(1.035)}}
+/* nps */
+#nps .grand{position:relative;z-index:3;text-align:center;font:clamp(120px,27dvh,210px)/1 T,sans-serif;color:var(--or);margin-top:1.5dvh;transition:transform .15s}
+#nps .grand.b{animation:pulse .25s}
+.curs{position:relative;z-index:3;margin-top:auto}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:46px;background:transparent;outline:0;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:24px;border-radius:12px;background:linear-gradient(90deg,var(--or) var(--p,0%),#ffffff2e var(--p,0%))}
+input[type=range]::-moz-range-track{height:24px;border-radius:12px;background:#ffffff2e}
+input[type=range]::-moz-range-progress{height:24px;border-radius:12px;background:var(--or)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;border-radius:50%;background:#fff;margin-top:-10px;box-shadow:0 3px 14px #000a}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border:0;border-radius:50%;background:#fff}
+.ext{display:flex;justify-content:space-between;font:700 13px P,sans-serif;color:#9a9a92;margin:4px 2px 2.4dvh}
+/* commentaire */
+textarea{position:relative;z-index:3;width:100%;flex:1;min-height:110px;max-height:34dvh;margin-top:2.2dvh;border-radius:26px;border:3px solid var(--gn);background:#ffffff18;color:#fff;font:600 18px P,sans-serif;padding:18px 20px;resize:none;outline:0}
+.fac{font:800 15px P,sans-serif;color:var(--gn);margin-top:1.8dvh;position:relative;z-index:2}
+.passer{position:relative;z-index:3;display:block;margin:1.8dvh auto 0;background:none;border:0;color:#9a9a92;font:700 16px P,sans-serif;padding:8px 20px}
+.err{position:relative;z-index:3;color:#ff9a8a;font:700 14px P,sans-serif;text-align:center;margin-top:8px;min-height:20px}
+/* merci */
+#mer{align-items:center;text-align:center}
+#mer .grosse{display:flex;align-items:center;width:100%;height:80px;margin-top:calc(20dvh + 120px);position:relative;z-index:3;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+#mer .grosse .col{height:66px;width:12px}
+#mer .grosse .p{width:13px}
+#mer.lev .grosse{transform:translateY(-34px)}
+#mer h2{font:clamp(44px,13vw,70px)/1 T,sans-serif;color:var(--or);margin-top:3.2dvh;position:relative;z-index:3;opacity:0}
+#mer.lev h2{animation:slam .4s cubic-bezier(.2,1.4,.4,1) both}
+#mer p{font:700 clamp(17px,3dvh,26px) P,sans-serif;margin-top:1.6dvh;opacity:0;position:relative;z-index:3}
+#mer.lev p{animation:fond .5s .6s both}
+#mer canvas.obj{left:50%;top:calc(8dvh);margin-left:-130px}
+.onde{position:absolute;left:50%;top:34%;border:4px solid var(--gn);border-radius:50%;opacity:0;pointer-events:none;z-index:1}
+#mer.lev .onde{animation:onde 1.3s ease-out both}
+@keyframes onde{from{width:40px;height:30px;margin:-15px 0 0 -20px;opacity:.8}to{width:620px;height:480px;margin:-240px 0 0 -310px;opacity:0}}
+#fin{align-items:center;text-align:center}
+#fin .logo{width:min(52%,240px);margin-top:2.5dvh;opacity:0;animation:logoin .6s cubic-bezier(.2,1.6,.4,1) both}
+#fin h2{font:clamp(34px,10.5vw,52px)/1 T,sans-serif;margin-top:5dvh}
+#fin .sous{opacity:0;animation:fond .5s .9s both;margin:1.4dvh 0 3dvh;font-size:15px}
+#fin .liens{display:flex;flex-direction:column;gap:2dvh;width:100%;margin-top:auto;margin-bottom:3dvh}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:20}
+#flash.go{animation:flash .25s ease-out}
+@keyframes flash{from{opacity:.85}to{opacity:0}}
+#app.sec{animation:secoue .5s}
+@keyframes secoue{10%{transform:translate(8px,5px)}25%{transform:translate(-7px,-4px)}40%{transform:translate(5px,3px)}60%{transform:translate(-3px,-2px)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+.vol{position:fixed;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;z-index:25;border:3px solid #fff;pointer-events:none;box-shadow:inset 0 0 0 14px #0003}
+.vol::after{content:"";position:absolute;inset:40%;background:#141414;border-radius:50%}
+</style></head><body>
+<div id="app">
+<div id="head"><div class="barre" id="barre"><i class="col"></i><div class="manch" id="mg"></div><div class="tige"></div><div class="manch d" id="md"></div><i class="col"></i></div><div class="ligne"><span id="cpt">0 / 8</span><span id="msg"></span></div></div>
+
+<section class="scr on" id="acc"><div class="fond g2"></div>
+<canvas class="obj" data-o="pl" style="left:50%;top:3dvh;width:min(64%,300px);margin-left:calc(min(64%,300px) / -2)"></canvas>
+<canvas class="obj" data-o="db" style="left:2%;top:15dvh;width:30%"></canvas>
+<canvas class="obj" data-o="plg" style="right:2%;top:15dvh;width:30%"></canvas>
+<img class="logo" src="logo.png" alt="Serena Fitness">
+<h1><span>VOTRE AVIS</span><span>COMPTE</span></h1><p>2 minutes · anonyme</p>
+<button class="btn or" id="go">COMMENCER</button></section>
+
+<section class="scr" id="q1"><div class="fond g1"></div><canvas class="obj" data-o="kb" style="right:-2%;top:calc(48px + 1.5dvh);width:36%;--o:.5"></canvas><div class="hautq"><h2 class="titre" data-t="Quel coach vous a encadré(e) aujourd’hui ?"></h2></div><div class="opts" data-q="1. Coach" data-o='["Coach Titi","Coach Samba","Coach Lahad","Aucun coach"]'></div></section>
+<section class="scr q2 six" id="q2"><div class="fond g2"></div><canvas class="obj" data-o="db" style="right:-2%;top:calc(48px + 1.5dvh);width:36%;--o:.5"></canvas><div class="hautq"><h2 class="titre" data-t="Comment jugez-vous la qualité du coaching ?"></h2></div><div class="opts" data-q="2. Qualité du coaching" data-o='["Excellent","Très bon","Bon","Moyen","Insatisfaisant","Non concerné(e)"]'></div></section>
+<section class="scr" id="q3"><div class="fond g1"></div><canvas class="obj" data-o="pl" style="right:-2%;top:calc(48px + 1.5dvh);width:36%;--o:.5"></canvas><div class="hautq"><h2 class="titre" data-t="L’accueil et la disponibilité du personnel ?"></h2></div><div class="opts" data-q="3. Accueil et disponibilité du personnel" data-o='["Très satisfaisant","Satisfaisant","Moyennement satisfaisant","Insatisfaisant"]'></div></section>
+<section class="scr q2" id="q4"><div class="fond g2"></div><canvas class="obj" data-o="db" style="right:-2%;top:calc(48px + 1.5dvh);width:36%;--o:.5"></canvas><div class="hautq"><h2 class="titre" data-t="La qualité des équipements et leur entretien ?"></h2></div><div class="opts" data-q="4. Équipements et entretien" data-o='["Excellent","Bon","Moyen","Insuffisant"]'></div></section>
+<section class="scr" id="q5"><div class="fond g1"></div><canvas class="obj" data-o="step" style="right:-2%;top:calc(48px + 1.5dvh);width:36%;--o:.5"></canvas><div class="hautq"><h2 class="titre" data-t="Cours collectifs : qualité et diversité ?"></h2></div><div class="opts" data-q="5. Cours collectifs" data-o='["Très satisfait(e)","Satisfait(e)","Peu satisfait(e)","Pas du tout satisfait(e)","Je n’y participe pas"]'></div></section>
+<section class="scr q2" id="q6"><div class="fond g2"></div><canvas class="obj" data-o="kb" style="right:-2%;top:calc(48px + 1.5dvh);width:36%;--o:.5"></canvas><div class="hautq"><h2 class="titre" data-t="Propreté, confort et ambiance de la salle ?"></h2></div><div class="opts" data-q="6. Propreté, confort et ambiance" data-o='["Excellent","Très bien","Bien","À améliorer"]'></div></section>
+
+<section class="scr" id="nps"><div class="fond g2"></div><div class="hautq"><h2 class="titre" data-t="Recommanderiez-vous Serena à un proche ?"></h2></div>
+<canvas class="obj" id="nobj" data-o="db" style="left:50%;top:calc(48px + 24dvh);width:52%;margin-left:-26%"></canvas>
+<div class="grand" id="grand">?</div>
+<div class="curs"><input type="range" id="rg" min="0" max="10" step="1" value="5" aria-label="Note de 0 à 10"><div class="ext"><span>Pas du tout</span><span>Tout à fait</span></div><button class="btn or" id="val" disabled>VALIDER</button></div></section>
+
+<section class="scr" id="com"><div class="fond g1"></div><div class="hautq"><h2 class="titre" data-t="Un commentaire ou une suggestion ?"></h2><p class="sous">Quelle amélioration souhaiteriez-vous voir en priorité ?</p></div>
+<div class="fac">Facultatif</div><textarea id="txt" maxlength="800" placeholder="Écrivez ici…"></textarea><div class="err" id="err"></div><button class="btn" id="env">ENVOYER</button><button class="passer" id="pas">Passer</button></section>
+
+<section class="scr" id="mer"><div class="fond g1"></div><canvas class="obj" data-o="plg" style="width:260px"></canvas><i class="onde"></i><i class="onde" style="animation-delay:.12s"></i>
+<div class="grosse"><i class="col"></i><div class="manch" id="gg"></div><div class="tige"></div><div class="manch d" id="gd"></div><i class="col"></i></div>
+<h2>BARRE CHARGÉE !</h2><p>Merci champion,<br>votre avis nous aide à progresser.</p></section>
+
+<section class="scr" id="fin"><div class="fond g2"></div><img class="logo" src="logo.png" alt="Serena Fitness"><h2>UN AVIS SUR GOOGLE ?</h2><p class="sous">Ça prend 10 secondes et ça nous aide.</p>
+<div class="liens"><a class="lien l1" style="--j:0" href="https://share.google/RysuOvsRmuqmiXivs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#f6a015" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>Laisser un avis Google</a><a class="lien l2" style="--j:1" href="https://www.instagram.com/serenafitnessdakar" target="_blank" rel="noopener">Nous suivre sur Instagram</a><a class="lien l3" style="--j:2" href="./#planning">Voir le planning des cours</a></div></section>
+</div>
+<div id="flash"></div><canvas id="fx"></canvas>
+<script>
+(()=>{
+"use strict";
+const KEY="0ff88728-bf83-4510-8c18-4119d0d93dc6",OR="#f6a015",GN="#94c144",TOTAL=8;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const MSG={1:"C’est parti !",2:"Beau début !",4:"Mi-parcours, bravo !",7:"Plus qu’une !",8:"La dernière !"};
+const ORDER=["acc","q1","q2","q3","q4","q5","q6","nps","com","mer","fin"];
+let cur=0,k=0,busy=false;const rep={};
+/* ---------- sprites : objets 3D qui tournent ---------- */
+const IM={};["kb","db","step","pl","plg"].forEach(n=>{const i=new Image();i.src="qs_"+n+".webp";IM[n]=i});
+$$("canvas.obj").forEach(c=>{c.width=300;c.height=250;c.style.height="auto";c.style.aspectRatio="300/250"});
+function spin(t){const f=Math.floor(t/1000*14)%30;
+ $$(".scr.on canvas.obj").forEach(c=>{const im=IM[c.dataset.o];if(!im||!im.complete||!im.naturalWidth)return;const x=c.getContext("2d");x.clearRect(0,0,300,250);x.drawImage(im,(f%6)*300,Math.floor(f/6)*250,300,250,0,0,300,250)});
+ requestAnimationFrame(spin)}
+requestAnimationFrame(spin);
+/* ---------- titres mot par mot, options ---------- */
+$$(".titre").forEach(h=>{h.innerHTML=h.dataset.t.replace(" ?","\u00a0?").split(" ").map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join("")});
+$$(".opts").forEach(o=>{JSON.parse(o.dataset.o).forEach((t,j)=>{const b=document.createElement("button");b.className="opt";b.style.setProperty("--j",j);b.textContent=t;b.onclick=e=>choisir(o,b,t,e);o.appendChild(b)})});
+/* ---------- canvas d'effets ---------- */
+const fx=$("#fx"),cx=fx.getContext("2d");let DPR=Math.min(2,window.devicePixelRatio||1),VW=0,VH=0;
+function rs(){VW=innerWidth;VH=innerHeight;fx.width=VW*DPR;fx.height=VH*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}rs();addEventListener("resize",rs);
+let P=[],cover=null,loop=false;
+const ease=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),3);
+function plate(x,y,r){cx.fillStyle="#1a1e18";cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();
+ [[.97,OR],[.8,"#464c42"],[.62,GN],[.35,"#3c403a"]].forEach(([f,c])=>{cx.strokeStyle=c;cx.lineWidth=Math.max(2,r*.025);cx.beginPath();cx.arc(x,y,r*f,0,7);cx.stroke()});
+ cx.fillStyle="#080a08";cx.beginPath();cx.arc(x,y,r*.12,0,7);cx.fill()}
+function frame(now){
+ cx.clearRect(0,0,VW,VH);let live=false;const dt=1/60;
+ if(cover){const c=cover,u=(now-c.t0)/c.d;live=true;
+  if(c.type==="grow"){const r=30+Math.hypot(VW,VH)*1.25*ease(u);plate(c.x,c.y,r)}
+  else{const R=Math.hypot(VW,VH)*1.1;plate(VW/2,VH/2,R);const r=R*ease(u);cx.globalCompositeOperation="destination-out";cx.beginPath();cx.arc(VW/2,VH/2,r,0,7);cx.fill();cx.globalCompositeOperation="source-over";cx.strokeStyle=OR;cx.lineWidth=Math.max(1,9*(1-u));cx.beginPath();cx.arc(VW/2,VH/2,r,0,7);cx.stroke()}
+  if(u>=1){const f=c.done;cover=c.type==="grow"?{type:"hole",t0:now,d:340,done:null}:null;if(f)f()}}
+ P=P.filter(p=>{const u=(now-p.t0)/1000;if(u<0)return true;if(u>p.life)return false;live=true;
+  if(p.k==="s"||p.k==="c"){const x=p.x+p.vx*u,y=p.y+p.vy*u+(p.k==="s"?500:700)*u*u;cx.fillStyle=p.col;
+   if(p.k==="s"){const r=Math.max(0,6*(1-u/p.life));cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}else{cx.save();cx.translate(x,y);cx.rotate(u*8+p.rot);cx.fillRect(0,0,p.w,p.w*.6);cx.restore()}}
+  else{const v=ease(u/p.life);cx.strokeStyle=p.col;cx.globalAlpha=1-u/p.life;cx.lineWidth=5*(1-u/p.life)+1;cx.beginPath();cx.arc(p.x,p.y,p.r*v,0,7);cx.stroke();cx.globalAlpha=1}
+  return true});
+ if(live)requestAnimationFrame(frame);else loop=false}
+function run(){if(!loop){loop=true;requestAnimationFrame(frame)}}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function sparks(x,y,n=18){const t0=performance.now();for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(120,330);P.push({k:"s",x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,col:i%2?OR:GN,life:.55,t0})}P.push({k:"r",x,y,r:90,col:"#fff",life:.4,t0});run()}
+function confetti(x,y,n=46){const t0=performance.now();for(let i=0;i<n;i++){const a=-1.57+rnd(-1.3,1.3),v=rnd(250,560);P.push({k:"c",x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,col:[OR,GN,"#fff"][i%3],w:rnd(6,12),rot:rnd(0,6),life:1.2,t0})}run()}
+/* ---------- barre ---------- */
+function ajoutePlaque(g,d,i,big){const h=(big?46:34)+(TOTAL-i)*3,c=i%2?GN:OR;[g,d].forEach(m=>{const p=document.createElement("i");p.className="p";p.style.height=h+"px";p.style.background=c;m.appendChild(p)})}
+function plaque(){k++;ajoutePlaque($("#mg"),$("#md"),k-1);$("#cpt").textContent=k+" / "+TOTAL;const b=$("#barre");b.classList.remove("tr");void b.offsetWidth;b.classList.add("tr");
+ const m=$("#msg");m.textContent=MSG[k]||"";m.classList.remove("pop");void m.offsetWidth;m.classList.add("pop")}
+function voler(x,y,fin){const v=document.createElement("div");v.className="vol";document.body.appendChild(v);
+ const r=$("#mg").getBoundingClientRect(),tx=r.right+8+(k)*13,ty=r.top+r.height/2||50;
+ v.style.background=k%2?GN:OR;
+ const a=v.animate([{transform:`translate(${x}px,${y}px) scale(1)`},{transform:`translate(${(x+tx)/2}px,${Math.min(y,ty)-110}px) scale(.7)`,offset:.5},{transform:`translate(${tx}px,${ty}px) scale(.25)`}],{duration:380,easing:"cubic-bezier(.3,.1,.5,1)",fill:"forwards"});
+ a.onfinish=()=>{v.remove();plaque();fin&&fin()}}
+/* ---------- navigation avec transition disque ---------- */
+function aller(i,x,y){if(i>=ORDER.length)return;
+ const apres=()=>{const old=$("#"+ORDER[cur]);old.classList.remove("on");cur=i;const n=$("#"+ORDER[cur]);n.classList.add("on");
+  $("#head").classList.toggle("on",cur>=1&&cur<=8);if(ORDER[cur]==="mer")merci();if(ORDER[cur]==="fin")setTimeout(()=>{},0)};
+ if(x==null){apres();return}
+ cover={type:"grow",x,y,t0:performance.now(),d:260,done:apres};run()}
+function suite(x,y){setTimeout(()=>{aller(cur+1,x,y);busy=false},330)}
+function choisir(o,b,t,e){if(busy)return;busy=true;rep[o.dataset.q]=t;
+ const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+ $$(".opt",o);[...o.children].forEach(c=>{if(c!==b)c.classList.add("out")});b.classList.add("sel");sparks(x,y);
+ voler(x,y,()=>suite(x,y))}
+/* ---------- accueil ---------- */
+$("#go").onclick=e=>{if(busy)return;busy=true;const r=e.currentTarget.getBoundingClientRect();e.currentTarget.classList.add("press");sparks(r.left+r.width/2,r.top+r.height/2);setTimeout(()=>{aller(1,r.left+r.width/2,r.top+r.height/2);busy=false},420)};
+/* ---------- note 0 à 10 ---------- */
+const rg=$("#rg"),gr=$("#grand"),nobj=$("#nobj");let touche=false,fete=false;
+function maj(){const v=+rg.value;rg.style.setProperty("--p",v*10+"%");if(!touche)return;gr.textContent=v;gr.classList.remove("b");void gr.offsetWidth;gr.classList.add("b");nobj.style.transform=`scale(${.75+v*.065})`;
+ if(v>=9&&!fete){fete=true;const r=gr.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2)}if(v<9)fete=false}
+rg.addEventListener("input",()=>{touche=true;$("#val").disabled=false;maj()});maj();
+$("#val").onclick=e=>{if(busy)return;busy=true;rep["7. Recommandation (0 à 10)"]=String(rg.value);const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;e.currentTarget.classList.add("press");sparks(x,y);voler(x,y,()=>suite(x,y))};
+/* ---------- envoi ---------- */
+async function envoyer(){
+ const body={access_key:KEY,subject:"Nouvel avis · Serena Fitness",from_name:"Questionnaire Serena Fitness",botcheck:"",...rep,"8. Commentaire ou suggestion":($("#txt").value.trim()||"(aucun)"),"Date (Dakar)":new Date().toLocaleString("fr-FR",{timeZone:"Africa/Dakar"})};
+ const c=new AbortController(),to=setTimeout(()=>c.abort(),12000);
+ try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body),signal:c.signal});const j=await r.json();clearTimeout(to);return !!j.success}catch(e){clearTimeout(to);return false}}
+async function fin(passer,btn){if(busy)return;busy=true;$("#err").textContent="";const r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+ if(passer)$("#txt").value="";btn.classList.add("press");const old=$("#env").textContent;$("#env").textContent="ENVOI…";
+ const p=envoyer();sparks(x,y);voler(x,y,null);const ok=await p;
+ if(ok){setTimeout(()=>{aller(cur+1,x,y);busy=false},500)}
+ else{$("#env").textContent=old;$("#err").textContent="Envoi impossible. Vérifiez votre connexion puis réessayez.";busy=false}}
+$("#env").onclick=e=>fin(false,e.currentTarget);$("#pas").onclick=e=>fin(true,$("#env"));
+/* ---------- remerciement : la barre se charge ---------- */
+function merci(){$("#head").classList.remove("on");const g=$("#gg"),d=$("#gd");g.innerHTML=d.innerHTML="";$("#mer").classList.remove("lev");
+ for(let i=0;i<TOTAL;i++)setTimeout(()=>ajoutePlaque(g,d,i,true),250+i*95);
+ setTimeout(()=>{$("#mer").classList.add("lev");const f=$("#flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");const a=$("#app");a.classList.remove("sec");void a.offsetWidth;a.classList.add("sec");confetti(VW/2,VH*.52,56)},1250);
+ setTimeout(()=>aller(cur+1,VW/2,VH/2),4700)}
+})();
+</script></body></html>
