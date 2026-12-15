@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>Serena Fitness · Dakar</title>
+<style>
+@font-face{font-family:T;src:url(titre.woff)}
+@font-face{font-family:P;src:url(texte.woff)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(120% 50% at 50% 0,#24301a,#090b08 70%) fixed #090b08;color:#f6f2ec;font-family:P,sans-serif}
+main{max-width:460px;margin:auto;padding:22px 16px calc(20px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{font:64px/.9 T,sans-serif}
+header p{color:#ff6a2b;font-size:12px;letter-spacing:5px;margin-top:6px}
+header img{width:88px;height:88px}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tuile{position:relative;aspect-ratio:488/450;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;background:#222;transition:transform .15s}
+.tuile.grande{grid-column:1/-1;aspect-ratio:1000/470}
+.tuile:active{transform:scale(.96)}
+.tuile img{width:100%;height:100%;object-fit:cover;display:block}
+.tuile::after{content:"↗";position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:18px}
+.tuile span{position:absolute;inset:auto 0 0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:12px}
+.tuile b{display:block;font:32px/1 T,sans-serif;margin-bottom:3px}
+.grande b{font-size:42px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+nav a{min-height:48px;display:grid;place-items:center;border:1px solid #ff6a2b;border-radius:30px;color:#f6f2ec;text-decoration:none;font-size:14px}
+footer{position:relative;text-align:center;color:#8c8983;font-size:11px;margin-top:18px}
+#intro{position:fixed;inset:0;background:#070907;z-index:9;transition:opacity .5s}
+#intro video{width:100%;height:100%;object-fit:cover}
+#intro button{position:absolute;top:16px;right:16px;padding:12px 18px;border-radius:30px;border:1px solid #fff5;background:#0006;color:#fff;font:14px P,sans-serif}
+#intro.fini{opacity:0;pointer-events:none}
+header{justify-content:center}header img{width:82%;height:auto}
+.tuile.grande{aspect-ratio:1000/400}
+nav a{border-color:#94c144}nav a:nth-child(2){border-color:#f6a015}
+section{margin-top:22px;scroll-margin-top:12px}
+h2{font:32px/1 T,sans-serif;color:#f6a015;margin-bottom:10px}
+h3{font-size:13px;color:#94c144;margin:14px 0 6px}
+.carte{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:12px 14px;font-size:14px}
+.ligne{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff14}
+.ligne:last-child{border:0}.ligne b{white-space:nowrap}
+.jours{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.jours button{font:13px P,sans-serif;padding:11px 0;border-radius:12px;border:1px solid #ffffff2b;background:none;color:#f6f2ec}
+.jours button[aria-pressed=true]{background:#f6a015;border-color:#f6a015;color:#160c02}
+.appel{display:block;text-align:center;margin-top:10px;padding:14px;border-radius:30px;background:#94c144;color:#0d1406;text-decoration:none;font-size:15px}
+
+.page{display:none;margin-top:0;min-height:90vh}.page.ouverte{display:block;animation:entre .28s ease}
+@keyframes entre{from{opacity:0;transform:translateX(30px)}}
+.retour{display:inline-block;margin-bottom:20px;padding:12px 18px;border:1px solid #94c144;border-radius:30px;color:#f6f2ec;text-decoration:none;font-size:14px}
+.page .mini{display:block;width:170px;margin:26px auto 0}
+body.sous #accueil,body.sous footer{position:relative;display:none}
+
+.page{position:relative;z-index:1;min-height:100vh}
+.tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tete .retour{margin:0;animation:g .5s both}.tete img{width:150px;animation:d .5s both,flotte 3s ease-in-out .5s infinite}
+.page h2{font-size:46px;animation:g .5s .08s both}
+@keyframes g{from{opacity:0;transform:translateX(-60px)}}
+@keyframes d{from{opacity:0;transform:translateX(60px)}}
+@keyframes bas{from{opacity:0;transform:translateY(40px) scale(.9)}}
+@keyframes flotte{50%{transform:translateY(-4px)}}
+@keyframes eclat{0%{background-position:160% 0}45%,100%{background-position:-60% 0}}
+.brille{position:relative;overflow:hidden}
+.brille::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,#ffffff55 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:160% 0;animation:eclat 3.2s ease-in-out var(--r,1s) infinite}
+.sur{position:relative}
+.d{--c:#f6a015}.v{--c:#94c144}
+#fond{position:fixed;inset:0;pointer-events:none;z-index:0;transition:background .5s;opacity:0}
+body.sous #fond{opacity:1;animation:respire 5s ease-in-out infinite alternate}
+@keyframes respire{to{transform:scale(1.18) translateY(3%)}}
+#poussiere{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.jours button{font-size:14px;transition:transform .2s,background .3s}
+.jours button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#10140a;animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.2)}}
+.scene{position:relative;margin:0 -16px;aspect-ratio:540/420;overflow:hidden}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.mot{position:absolute;top:24%;left:0;white-space:nowrap;font:clamp(110px,32vw,150px)/1 T,sans-serif;color:var(--c);opacity:.24;animation:defile 7s linear infinite}
+.mot span{display:inline-block;padding-right:.3em}
+@keyframes defile{to{transform:translateX(-25%)}}
+.cours{display:flex;align-items:center;gap:12px;background:#ffffff14;border:1px solid #ffffff26;border-radius:20px;padding:10px;margin:0 0 10px var(--x);animation:entreD .55s cubic-bezier(.2,1.4,.4,1) var(--a) both}
+@keyframes entreD{from{opacity:0;transform:translateX(100%)}}
+.cours i{font:bold 14px P,sans-serif;background:var(--c);color:#10140a;border-radius:12px;padding:14px 0;width:80px;text-align:center;flex:none}
+.cours b{font:25px/1 T,sans-serif;text-transform:uppercase}
+.cadran{display:block;width:100%;max-width:340px;margin:6px auto;animation:zoom .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes zoom{from{opacity:0;transform:scale(.4)}}
+.cadran text{fill:#aaa79f;font:bold 15px P,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cadran .arc{fill:none;stroke-width:26;stroke-linecap:round;stroke-dasharray:0 24;transition:stroke-dasharray 1.1s cubic-bezier(.3,.8,.3,1)}
+.aiguille{transform-origin:200px 200px;transition:transform 1.8s cubic-bezier(.25,1,.3,1)}
+.orbite{fill:none;stroke-width:4;stroke-linecap:round;transform-origin:200px 200px;animation:tourne 6s linear infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.badge{display:flex;align-items:center;gap:10px;width:max-content;margin:12px auto 20px;padding:10px 40px;border-radius:40px;background:#94c144;color:#0d1406;font:32px/1 T,sans-serif;animation:bat 1.4s ease-in-out infinite}
+.badge::before{content:"";width:13px;height:13px;border-radius:50%;background:currentColor;animation:clignote 1s infinite}
+.badge.ferme{background:#d46b13;color:#fff}
+@keyframes bat{50%{transform:scale(1.06);box-shadow:0 0 0 12px #94c14422}}
+@keyframes clignote{50%{opacity:.25}}
+.hor{margin-bottom:10px;background:#ffffff14;border:1px solid #ffffff26;border-radius:20px;padding:14px 18px;font-size:13px;color:#bbb8b0;animation:entreD .55s var(--a) both}
+.hor b{display:block;font:30px/1.2 T,sans-serif;color:#fff}
+.annuel{position:relative;background:#f6a015;color:#160c02;border-radius:28px;padding:22px 20px 26px;margin:4px 0 66px;animation:tombe .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes tombe{from{opacity:0;transform:scale(1.5)}}
+.annuel .brille{position:absolute;inset:0;border-radius:28px}
+.annuel span{font:bold 14px P,sans-serif}.annuel b{display:block;font:clamp(58px,18vw,82px)/1.1 T,sans-serif;white-space:nowrap}
+.annuel canvas{position:absolute;right:0;bottom:-82px;width:150px}
+.prix{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prix div{background:#ffffff14;border:1px solid var(--c);border-radius:20px;padding:12px 14px;font-size:13px;color:#bbb8b0;animation:entreD .55s cubic-bezier(.2,1.4,.4,1) var(--a) both,flotte 3s ease-in-out var(--a) infinite}
+.prix div:nth-child(odd){animation-name:entreG,flotte}
+@keyframes entreG{from{opacity:0;transform:translateX(-100%)}}
+.prix b{display:block;font:32px/1.2 T,sans-serif;color:#fff}
+.suivi{margin-top:12px;text-align:center;color:#94c144;font-size:13px;line-height:1.7;animation:bas .6s 1s both}
+.plan{position:relative;height:310px;margin:0 -16px;overflow:hidden}
+.grid{position:absolute;inset:-70px;background:linear-gradient(#ffffff1c 2px,transparent 2px) 0 0/62px 62px,linear-gradient(90deg,#ffffff1c 2px,transparent 2px) 0 0/62px 62px;transform:rotate(7deg);animation:glisse 4s linear infinite}
+@keyframes glisse{to{background-position:62px 62px,62px 62px}}
+.plan canvas{position:absolute;left:50%;top:0;width:260px;margin-left:-130px}
+.onde{position:absolute;left:50%;bottom:20px;width:260px;height:100px;margin-left:-130px;border:4px solid #f6a015;border-radius:50%;opacity:0;animation:onde 2.4s ease-out var(--a) infinite}
+@keyframes onde{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(1.15)}}
+.adresse{text-align:center;background:#0a0c08ee;border:1px solid #94c144;border-radius:22px;padding:10px;font-size:13px;color:#bbb8b0;animation:bas .5s .9s both;margin-bottom:6px}
+.adresse b{display:block;font:32px/1.1 T,sans-serif;color:#fff}
+.appel{animation:bas .5s var(--a) both;font-weight:bold}
+#accueil>header{animation:tombe .6s both}.tuile{animation:bas .55s cubic-bezier(.2,1.3,.4,1) both}
+.tuile:nth-child(2){animation-delay:.08s}.tuile:nth-child(3){animation-delay:.16s}.tuile:nth-child(4){animation-delay:.24s}.tuile:nth-child(5){animation-delay:.32s}
+nav a{animation:bas .5s .4s both}
+body:not(.pret) #accueil *{animation-play-state:paused!important}
+</style>
+</head>
+<body>
+<div id="intro"><video src="intro.mp4" autoplay muted playsinline></video><button type="button">Passer ›</button></div>
+<div id="fond"></div><canvas id="poussiere" aria-hidden="true"></canvas><main>
+<div id="accueil">
+<header><img src="logo.png" alt="Serena Fitness"></header>
+<div class="grille">
+<a class="tuile grande" href="https://wa.me/221771220231" target="_blank" rel="noopener"><img src="tuile1.jpg" alt=""><span><b>RÉSERVER</b>Écrire sur WhatsApp</span></a>
+<a class="tuile" href="https://www.instagram.com/serenafitnessdakar" target="_blank" rel="noopener"><img src="tuile2.jpg" alt=""><span><b>INSTAGRAM</b>@serenafitnessdakar</span></a>
+<a class="tuile" href="https://www.tiktok.com/@serenafitnessdakar" target="_blank" rel="noopener"><img src="tuile3.jpg" alt=""><span><b>TIKTOK</b>@serenafitnessdakar</span></a>
+<a class="tuile" href="https://www.facebook.com/share/1C87Z5fa3C/" target="_blank" rel="noopener"><img src="tuile4.jpg" alt=""><span><b>FACEBOOK</b>Actus de la salle</span></a>
+<a class="tuile" href="#planning"><img src="tuile5.jpg" alt=""><span><b>PLANNING</b>Cours collectifs</span></a>
+</div>
+<nav><a href="#contact">Itinéraire</a><a href="#horaires">Horaires</a><a href="#tarifs">Tarifs</a></nav>
+</div>
+<section class="page d" id="planning"><div class="tete"><a class="retour" href="#">‹ Retour</a><img src="logo.png" alt="Serena Fitness"></div><h2>PLANNING</h2><p style="font-size:12px;color:#aaa;margin-bottom:10px">Cours collectifs · octobre à décembre 2026</p>
+<div class="jours"></div><div class="scene"><div class="mot" id="mot"></div><canvas id="obj" width="540" height="420" aria-hidden="true"></canvas></div><div id="cours"></div></section>
+<section class="page" id="horaires"><div class="tete"><a class="retour" href="#">‹ Retour</a><img src="logo.png" alt="Serena Fitness"></div><h2>HORAIRES</h2>
+<svg class="cadran" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="none" stroke="#ffffff22" stroke-width="26"/>
+<circle class="arc" id="a1" cx="200" cy="200" r="150" pathLength="24" stroke="#94c144"/><circle class="arc" id="a2" cx="200" cy="200" r="150" pathLength="24" stroke="#f6a015"/>
+<g class="orbite"><circle cx="200" cy="200" r="180" pathLength="24" fill="none" stroke="#94c14499" stroke-width="4" stroke-dasharray="4 8"/></g>
+<text x="200" y="88">0h</text><text x="312" y="200">6h</text><text x="200" y="312">12h</text><text x="88" y="200">18h</text>
+<g class="aiguille" id="aig"><line x1="200" y1="200" x2="200" y2="105" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g><circle cx="200" cy="200" r="13" fill="#f6a015"/></svg>
+<div class="badge" id="etat"></div>
+<div class="hor brille" style="--a:.5s;--r:1.6s">Lundi au vendredi<b>08h-13h · 16h-23h</b></div><div class="hor brille" style="--a:.65s;--r:1.9s">Samedi<b>08h-13h · 16h-20h</b></div></section>
+<section class="page" id="tarifs"><div class="tete"><a class="retour" href="#">‹ Retour</a><img src="logo.png" alt="Serena Fitness"></div><h2>TARIFS</h2>
+<div class="annuel"><div class="brille" style="--r:1.4s"></div><span>FORFAIT ANNUEL</span><b data-v="240000">240 000 F</b><canvas id="halt" width="250" height="200" aria-hidden="true"></canvas></div>
+<div class="prix"><div class="d" style="--a:0.30s">Semestriel<b data-v="125000">125 000 F</b></div><div class="v" style="--a:0.42s">Trimestriel<b data-v="65000">65 000 F</b></div><div class="d" style="--a:0.54s">Carnet 10 séances<b data-v="30000">30 000 F</b></div><div class="v" style="--a:0.66s">Mensualité<b data-v="25000">25 000 F</b></div><div class="d" style="--a:0.78s">Inscription<b data-v="25000">25 000 F</b></div><div class="v" style="--a:0.90s">Séance<b data-v="5000">5 000 F</b></div></div>
+<p class="suivi">SUIVI PERSONNALISÉ<br>Inscription 40 000 F · Mensualité 40 000 F</p></section>
+<section class="page" id="contact"><div class="tete"><a class="retour" href="#">‹ Retour</a><img src="logo.png" alt="Serena Fitness"></div><h2>NOUS TROUVER</h2><div class="plan"><div class="grid"></div><i class="onde" style="--a:.6s"></i><i class="onde" style="--a:1.4s"></i><i class="onde" style="--a:2.2s"></i><canvas id="pin" width="288" height="320" aria-hidden="true"></canvas></div>
+<div class="adresse"><b>OUEST FOIRE</b>en face du CICES</div>
+<a class="appel brille" style="--a:1.05s;--r:1.8s;background:#f6a015" href="https://www.google.com/maps/search/?api=1&query=Serena+Fitness+Ouest+Foire+Dakar" target="_blank" rel="noopener">Ouvrir Google Maps</a><a class="appel brille" style="--a:1.2s;--r:2.1s" href="tel:+221338206367">Appeler le 33 820 63 67</a><a class="appel brille" style="--a:1.35s;--r:2.4s" href="tel:+221771220231">Appeler le 77 122 02 31</a></section>
+<footer>Réalisé par BASYRA GRAPHIC</footer>
+</main>
+<script>
+var H=['18h30','19h30','21h00'],F='FAC';
+var J={Lun:['lun','STRIKE','d',['Power Strike',F,'Interval Training']],Mar:['mar','PUMP','v',['Body Pump','Zumba','Xtreme Core']],Mer:['mer','STEP','d',['Step',F,'Circuit Training']],Jeu:['jeu','SPIN','v',['Cardio Boost','Spinning','Renforcement musculaire']],Ven:['ven','CIRCUIT','d',['Circul Mobility','Circuit Training','Xtreme Abdos']]};
+function $(i){return document.getElementById(i)}
+var imgs={};function img(n){if(!imgs[n]){imgs[n]=new Image();imgs[n].src=n+'.webp'}return imgs[n]}
+var lecteurs={};
+function jouer(id,nom){lecteurs[id]={c:$(id),im:img(nom),t0:0}}
+var jour='Lun',coul='#f6a015';
+function fond(c){$('fond').style.background='radial-gradient(90% 55% at 50% 30%,'+(c=='v'?'#40591699':'#6e460e99')+',transparent 70%)'}
+function voir(j){jour=j;var x=J[j],p=$('planning');p.className='page ouverte-garde '+x[2];if(location.hash=='#planning')p.classList.add('ouverte');p.classList.remove('ouverte-garde');
+coul=x[2]=='v'?'#94c144':'#f6a015';fond(x[2]);
+var w='<span>'+x[1]+'</span>';$('mot').innerHTML=w+w+w+w;
+$('cours').innerHTML=x[3].map(function(c,i){return '<div class="cours brille" style="--x:'+i*14+'px;--a:'+(.15+i*.14)+'s;--r:'+(1.3+i*.2)+'s"><i>'+H[i]+'</i><b>'+c+'</b></div>'}).join('');
+document.querySelectorAll('.jours button').forEach(function(b){b.setAttribute('aria-pressed',b.textContent==j)});
+jouer('obj',x[0])}
+Object.keys(J).forEach(function(j){var b=document.createElement('button');b.type='button';b.textContent=j;b.onclick=function(){voir(j)};document.querySelector('.jours').appendChild(b)});
+var jd=new Date().getUTCDay();jour=Object.keys(J)[jd>=1&&jd<=5?jd-1:0];
+function horaires(){fond('v');var n=new Date(),d=n.getUTCDay(),h=n.getUTCHours()+n.getUTCMinutes()/60;
+var pl=d==0?[]:[[8,13],[16,d==6?20:23]];
+var ouvert=pl.some(function(p){return h>=p[0]&&h<p[1]});
+$('etat').textContent=ouvert?'OUVERT':'FERMÉ';$('etat').classList.toggle('ferme',!ouvert);
+var a=[$('a1'),$('a2')];a.forEach(function(e){e.style.transition='none';e.style.strokeDasharray='0 24';e.style.display='none'});
+var g=$('aig');g.style.transition='none';g.style.transform='rotate(0deg)';g.getBoundingClientRect();
+setTimeout(function(){pl.forEach(function(p,i){var e=a[i];e.style.display='';e.style.transition='';e.style.strokeDashoffset=6-p[0];e.style.strokeDasharray=(p[1]-p[0])+' '+(24-p[1]+p[0])});g.style.transition='';g.style.transform='rotate('+(360+h*15)+'deg)'},250)}
+function compter(){var els=document.querySelectorAll('[data-v]'),t0=performance.now();
+(function pas(t){var fini=true;els.forEach(function(e,i){var k=Math.max(0,Math.min(1,(t-t0-200-i*120)/1100)),v=+e.dataset.v;if(k<1)fini=false;e.textContent=(Math.round(v*(1-Math.pow(1-k,3))/500)*500).toLocaleString('fr-FR').replace(/\s/g,' ')+' F'});if(!fini&&location.hash=='#tarifs')requestAnimationFrame(pas)})(t0)}
+var pc=$('poussiere'),px=pc.getContext('2d'),pts=[];for(var i=0;i<36;i++)pts.push([Math.random(),Math.random(),.02+Math.random()*.05,1+Math.random()*2]);
+function boucle(t){requestAnimationFrame(boucle);
+if(!document.body.classList.contains('sous'))return;
+if(pc.width!=innerWidth||pc.height!=innerHeight){pc.width=innerWidth;pc.height=innerHeight}
+px.clearRect(0,0,pc.width,pc.height);px.fillStyle=location.hash=='#horaires'||location.hash=='#contact'?'#94c14466':coul+'66';
+pts.forEach(function(p){var y=((p[1]-t/1000*p[2])%1+1)%1;px.beginPath();px.arc(p[0]*pc.width+8*Math.sin(t/600+p[1]*9),y*pc.height,p[3],0,7);px.fill()});
+for(var id in lecteurs){var l=lecteurs[id],c=l.c;if(!c.offsetParent||!l.im.complete||!l.im.naturalWidth)continue;
+if(!l.t0)l.t0=t;var s=(t-l.t0)/1000,f=Math.floor(s*20);if(f>=24)f=24+(f-24)%40;
+var x=c.getContext('2d'),w=c.width,h=c.height,fw=l.im.naturalWidth/8,fh=l.im.naturalHeight/8;x.clearRect(0,0,w,h);
+if(id=='obj'){x.strokeStyle=coul;x.lineCap='round';x.lineWidth=3;
+for(var k=0;k<40;k++){var an=k*2.399+(jour=='Jeu'?s*1.4:0),u=(k*.137+s*(.6+(k%5)*.12))%1,r=170+u*130,lg=(20+(k%4)*12)*(1-u);x.globalAlpha=Math.sin(Math.PI*u);x.beginPath();x.moveTo(270+Math.cos(an)*r,210+Math.sin(an)*r*.72);x.lineTo(270+Math.cos(an)*(r+lg),210+Math.sin(an)*(r+lg)*.72);x.stroke()}
+for(var q=0;q<2;q++){var o=(s*.8+q/2)%1;x.globalAlpha=(1-o)*.6;x.lineWidth=4;x.beginPath();x.ellipse(270,jour=='Mer'?300:215,70+o*220,(70+o*220)*(jour=='Mer'?.3:.7),0,0,7);x.stroke()}
+x.globalAlpha=1}
+x.drawImage(l.im,(f%8)*fw,Math.floor(f/8)*fh,fw,fh,0,0,w,h)}}
+requestAnimationFrame(boucle);
+var intro=$('intro'),film=intro.querySelector('video'),parti=false;
+function finir(){if(parti)return;parti=true;intro.classList.add('fini');film.pause();document.body.classList.add('pret');['lun','mar','mer','jeu','ven','haltere','pin'].forEach(img)}
+intro.querySelector('button').onclick=finir;
+film.onended=finir;film.onerror=finir;
+var p=film.play();if(p)p.catch(finir);
+setTimeout(finir,6000);
+function route(){var id=location.hash.slice(1),ouvert=false;
+document.querySelectorAll('.page').forEach(function(s){var on=s.id==id;s.classList.toggle('ouverte',on);ouvert=ouvert||on});
+document.body.classList.toggle('sous',ouvert);lecteurs={};scrollTo(0,0);
+if(id=='planning')voir(jour);if(id=='horaires')horaires();if(id=='tarifs'){fond('d');coul='#f6a015';jouer('halt','haltere');compter()}if(id=='contact'){fond('v');jouer('pin','pin')}}
+addEventListener('hashchange',function(){finir();route()});
+if(location.hash.length>1){finir()}route();
+</script>
+</body>
+</html>
