@@ -118,6 +118,45 @@ body.sous #fond{opacity:1;animation:respire 5s ease-in-out infinite alternate}
 .tuile:nth-child(2){animation-delay:.08s}.tuile:nth-child(3){animation-delay:.16s}.tuile:nth-child(4){animation-delay:.24s}.tuile:nth-child(5){animation-delay:.32s}
 nav a{animation:bas .5s .4s both}
 body:not(.pret) #accueil *{animation-play-state:paused!important}
+
+/* un seul écran */
+main{height:100vh;height:100dvh;padding:2dvh 16px calc(1.2dvh + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+#accueil{flex:1;min-height:0;display:flex;flex-direction:column}
+#accueil>header{margin:0 0 1.4dvh;flex:none}#accueil>header img{width:auto;height:min(14dvh,130px);max-width:82%;object-fit:contain}
+.grille{flex:1;min-height:0;grid-template-rows:1.15fr 1fr 1fr}
+.tuile,.tuile.grande{aspect-ratio:auto;min-height:0}
+.tuile:nth-child(1){background:linear-gradient(105deg,#c85c0c,#f9ae15)}
+.tuile:nth-child(2),.tuile:nth-child(5){background:linear-gradient(165deg,#8cbd3e,#2c4210)}
+.tuile:nth-child(3),.tuile:nth-child(4){background:linear-gradient(165deg,#26321a,#0c0f0a)}
+.tuile canvas{position:absolute;right:-4%;top:-8%;height:108%;aspect-ratio:1;max-width:82%;object-fit:contain}
+.tuile.grande canvas{right:2%;top:-18%;height:136%}
+.tuile span{padding:20px 12px 8px;z-index:1}.tuile b{font-size:min(32px,4.4dvh)}.grande b{font-size:min(42px,6dvh)}
+.tuile::after{z-index:1;width:26px;height:26px;font-size:15px}
+nav{flex:none;margin-top:1.2dvh}nav a{min-height:max(38px,5.4dvh)}
+footer{flex:none;margin-top:1dvh}
+.page.ouverte{display:flex;flex-direction:column;flex:1;min-height:0}
+.page>*{flex:none}
+.tete{margin-bottom:0}.tete img{width:auto;height:min(8.5dvh,66px)}.tete .retour{padding:min(12px,1.4dvh) 16px}
+.page h2{font-size:min(40px,5.4dvh);margin:.4dvh 0 1dvh}
+#planning>p{display:none}
+.jours{margin:0}.jours button{padding:min(11px,1.3dvh) 0}
+#planning .scene{flex:1;min-height:0;aspect-ratio:auto}
+.scene canvas{object-fit:contain}
+.mot{top:50%;translate:0 -50%;font-size:min(30vw,19dvh,140px);opacity:.42;text-transform:uppercase;animation:defile 9s linear infinite,surgit .45s ease-out}
+@keyframes surgit{from{opacity:0;scale:1.5}}
+.cours{margin:0 0 .9dvh var(--x);padding:min(8px,1dvh);border-radius:18px;cursor:pointer;transition:background .35s,border-color .35s,scale .35s}
+.cours i{padding:min(12px,1.4dvh) 0;width:72px}.cours b{font-size:min(25px,3.6dvh)}
+.cours.actif{background:color-mix(in srgb,var(--c) 30%,#0000);border-color:var(--c);box-shadow:0 0 22px color-mix(in srgb,var(--c) 45%,#0000);scale:1.02}
+#horaires .cadran{flex:1;min-height:0;height:0;max-width:100%;margin:0 auto}
+.badge{margin:1dvh auto 1.4dvh;font-size:min(32px,4.4dvh);padding:min(10px,1.2dvh) 36px}
+.hor{padding:min(14px,1.4dvh) 18px;margin-bottom:1dvh}.hor b{font-size:min(30px,4dvh)}
+.annuel{padding:min(22px,2dvh) 20px;margin:0 0 min(50px,6dvh)}.annuel b{font-size:min(18vw,11dvh,82px)}.annuel canvas{width:auto;height:min(120px,13dvh);bottom:max(-66px,-8dvh)}
+#tarifs .prix{flex:1;min-height:0;grid-auto-rows:1fr;gap:min(10px,1.1dvh)}
+.prix div{display:flex;flex-direction:column;justify-content:center;padding:2px 14px;min-height:0}.prix b{font-size:min(32px,4.4dvh)}
+.suivi{margin-top:1dvh;line-height:1.5}
+#contact .plan{flex:1;min-height:0;height:auto}.plan canvas{width:auto;height:100%;left:50%;translate:-50% 0;margin:0}
+.onde{height:30%;bottom:4%}.adresse{padding:min(10px,1dvh)}.adresse b{font-size:min(32px,4.2dvh)}
+.appel{padding:min(14px,1.6dvh);margin-top:1dvh}
 </style>
 </head>
 <body>
@@ -126,11 +165,11 @@ body:not(.pret) #accueil *{animation-play-state:paused!important}
 <div id="accueil">
 <header><img src="logo.png" alt="Serena Fitness"></header>
 <div class="grille">
-<a class="tuile grande" href="https://wa.me/221771220231" target="_blank" rel="noopener"><img src="tuile1.jpg" alt=""><span><b>RÉSERVER</b>Écrire sur WhatsApp</span></a>
-<a class="tuile" href="https://www.instagram.com/serenafitnessdakar" target="_blank" rel="noopener"><img src="tuile2.jpg" alt=""><span><b>INSTAGRAM</b>@serenafitnessdakar</span></a>
-<a class="tuile" href="https://www.tiktok.com/@serenafitnessdakar" target="_blank" rel="noopener"><img src="tuile3.jpg" alt=""><span><b>TIKTOK</b>@serenafitnessdakar</span></a>
-<a class="tuile" href="https://www.facebook.com/share/1C87Z5fa3C/" target="_blank" rel="noopener"><img src="tuile4.jpg" alt=""><span><b>FACEBOOK</b>Actus de la salle</span></a>
-<a class="tuile" href="#planning"><img src="tuile5.jpg" alt=""><span><b>PLANNING</b>Cours collectifs</span></a>
+<a class="tuile grande" href="https://wa.me/221771220231" target="_blank" rel="noopener"><canvas class="obj" data-s="t1" width="260" height="260" aria-hidden="true"></canvas><span><b>RÉSERVER</b>Écrire sur WhatsApp</span></a>
+<a class="tuile" href="https://www.instagram.com/serenafitnessdakar" target="_blank" rel="noopener"><canvas class="obj" data-s="t2" width="260" height="260" aria-hidden="true"></canvas><span><b>INSTAGRAM</b>@serenafitnessdakar</span></a>
+<a class="tuile" href="https://www.tiktok.com/@serenafitnessdakar" target="_blank" rel="noopener"><canvas class="obj" data-s="t3" width="260" height="260" aria-hidden="true"></canvas><span><b>TIKTOK</b>@serenafitnessdakar</span></a>
+<a class="tuile" href="https://www.facebook.com/share/1C87Z5fa3C/" target="_blank" rel="noopener"><canvas class="obj" data-s="t4" width="260" height="260" aria-hidden="true"></canvas><span><b>FACEBOOK</b>Actus de la salle</span></a>
+<a class="tuile" href="#planning"><canvas class="obj" data-s="t5" width="260" height="260" aria-hidden="true"></canvas><span><b>PLANNING</b>Cours collectifs</span></a>
 </div>
 <nav><a href="#contact">Itinéraire</a><a href="#horaires">Horaires</a><a href="#tarifs">Tarifs</a></nav>
 </div>
@@ -162,10 +201,16 @@ var lecteurs={};
 function jouer(id,nom){lecteurs[id]={c:$(id),im:img(nom),t0:0}}
 var jour='Lun',coul='#f6a015';
 function fond(c){$('fond').style.background='radial-gradient(90% 55% at 50% 30%,'+(c=='v'?'#40591699':'#6e460e99')+',transparent 70%)'}
-function voir(j){jour=j;var x=J[j],p=$('planning');p.className='page ouverte-garde '+x[2];if(location.hash=='#planning')p.classList.add('ouverte');p.classList.remove('ouverte-garde');
+var tour=null,actif=0;
+function choisir(k){var x=J[jour];actif=k;var n=x[3][k];if(n=='Renforcement musculaire')n='Renforcement';
+var m=document.createElement('div');m.className='mot';m.id='mot';m.innerHTML=('<span>'+n+'</span>').repeat(4);$('mot').replaceWith(m);
+[].forEach.call($('cours').children,function(c,i){c.classList.toggle('actif',i==k)})}
+function relancer(){clearInterval(tour);tour=setInterval(function(){if(location.hash=='#planning')choisir((actif+1)%3)},2600)}
+function voir(j){jour=j;var x=J[j],p=$('planning');p.className='page '+x[2]+(location.hash=='#planning'?' ouverte':'');
 coul=x[2]=='v'?'#94c144':'#f6a015';fond(x[2]);
-var w='<span>'+x[1]+'</span>';$('mot').innerHTML=w+w+w+w;
-$('cours').innerHTML=x[3].map(function(c,i){return '<div class="cours brille" style="--x:'+i*14+'px;--a:'+(.15+i*.14)+'s;--r:'+(1.3+i*.2)+'s"><i>'+H[i]+'</i><b>'+c+'</b></div>'}).join('');
+$('cours').innerHTML=x[3].map(function(c,i){return '<div class="cours brille" style="--x:'+i*12+'px;--a:'+(.15+i*.14)+'s;--r:'+(1.3+i*.2)+'s"><i>'+H[i]+'</i><b>'+c+'</b></div>'}).join('');
+[].forEach.call($('cours').children,function(c,i){c.onclick=function(){choisir(i);relancer()}});
+choisir(0);relancer();
 document.querySelectorAll('.jours button').forEach(function(b){b.setAttribute('aria-pressed',b.textContent==j)});
 jouer('obj',x[0])}
 Object.keys(J).forEach(function(j){var b=document.createElement('button');b.type='button';b.textContent=j;b.onclick=function(){voir(j)};document.querySelector('.jours').appendChild(b)});
@@ -206,6 +251,12 @@ document.body.classList.toggle('sous',ouvert);lecteurs={};scrollTo(0,0);
 if(id=='planning')voir(jour);if(id=='horaires')horaires();if(id=='tarifs'){fond('d');coul='#f6a015';jouer('halt','haltere');compter()}if(id=='contact'){fond('v');jouer('pin','pin')}}
 addEventListener('hashchange',function(){finir();route()});
 if(location.hash.length>1){finir()}route();
+</script>
+<script>
+(function(){var L=[].map.call(document.querySelectorAll('.tuile canvas'),function(c,i){var im=new Image();im.src=c.dataset.s+'.webp';return{c:c,x:c.getContext('2d'),im:im,d:i*.37}});
+function f(t){requestAnimationFrame(f);if(document.body.classList.contains('sous')||!document.body.classList.contains('pret'))return;
+L.forEach(function(l){if(!l.im.naturalWidth)return;var n=Math.floor((t/1000/3.2+l.d)*48)%48;l.x.clearRect(0,0,260,260);l.x.drawImage(l.im,(n%8)*260,Math.floor(n/8)*260,260,260,0,0,260,260)})}
+requestAnimationFrame(f)})();
 </script>
 </body>
 </html>
