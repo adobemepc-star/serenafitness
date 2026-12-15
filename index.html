@@ -160,21 +160,35 @@ footer{flex:none;margin-top:1dvh}
 html,body{overflow-x:clip;max-width:100%}
 body:not(.pret) #accueil{visibility:hidden}
 body:not(.pret) #accueil *{animation:none!important}
+
+#accueil>header.haut{display:block;margin:0 0 1dvh;text-align:left}
+#accueil>header.haut img{height:min(7dvh,58px);width:auto;max-width:50%}
+.video{position:relative;flex:none;border-radius:18px;overflow:hidden;background:#fff;aspect-ratio:16/9;margin-bottom:1.2dvh;animation:bas .6s both}
+.video video{width:100%;height:100%;object-fit:cover;display:block}
+#son{position:absolute;right:8px;bottom:8px;border:0;border-radius:16px;padding:8px 12px;background:#000d;color:#fff;font:700 13px P,sans-serif}
+.grille{grid-template-rows:1fr .9fr .9fr}
+nav.icones{grid-template-columns:repeat(4,1fr);gap:8px}
+nav.icones a{display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;border-radius:18px;min-height:max(46px,7dvh);font-size:12px;background:#ffffff0d;padding:4px 0}
+nav.icones svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.icones a:nth-child(odd){color:#f6a015;border-color:#f6a015}nav.icones a:nth-child(even){color:#94c144;border-color:#94c144}
+nav.icones span{color:#f6f2ec}
+.grille{grid-template-columns:repeat(6,1fr)}
+.grille .tuile{grid-column:span 3}
+.grille .tuile:nth-child(1){grid-column:span 4}.grille .tuile:nth-child(2){grid-column:span 2}
+.tuile:nth-child(1){background:linear-gradient(105deg,#c85c0c,#f9ae15)}
+.tuile:nth-child(2),.tuile:nth-child(3),.tuile:nth-child(6){background:linear-gradient(165deg,#8cbd3e,#2c4210)}
+.tuile:nth-child(4),.tuile:nth-child(5){background:linear-gradient(165deg,#26321a,#0c0f0a)}
+.tuile:nth-child(2) b{font-size:min(28px,4dvh)}.tuile:nth-child(2) canvas{top:22%;right:-18%;height:78%;opacity:.9}
+nav.icones{grid-template-columns:repeat(3,1fr)}
 </style>
 </head>
 <body>
 <div id="intro"><video src="intro.mp4" autoplay muted playsinline></video><button type="button">Passer ›</button></div>
 <div id="fond"></div><canvas id="poussiere" aria-hidden="true"></canvas><main>
 <div id="accueil">
-<header><img src="logo.png" alt="Serena Fitness"></header>
-<div class="grille">
-<a class="tuile grande" href="https://wa.me/221771220231" target="_blank" rel="noopener"><canvas class="obj" data-s="t1" width="260" height="260" aria-hidden="true"></canvas><span><b>RÉSERVER</b>Écrire sur WhatsApp</span></a>
-<a class="tuile" href="https://www.instagram.com/serenafitnessdakar" target="_blank" rel="noopener"><canvas class="obj" data-s="t2" width="260" height="260" aria-hidden="true"></canvas><span><b>INSTAGRAM</b>@serenafitnessdakar</span></a>
-<a class="tuile" href="https://www.tiktok.com/@serenafitnessdakar" target="_blank" rel="noopener"><canvas class="obj" data-s="t3" width="260" height="260" aria-hidden="true"></canvas><span><b>TIKTOK</b>@serenafitnessdakar</span></a>
-<a class="tuile" href="https://www.facebook.com/share/1C87Z5fa3C/" target="_blank" rel="noopener"><canvas class="obj" data-s="t4" width="260" height="260" aria-hidden="true"></canvas><span><b>FACEBOOK</b>Actus de la salle</span></a>
-<a class="tuile" href="#planning"><canvas class="obj" data-s="t5" width="260" height="260" aria-hidden="true"></canvas><span><b>PLANNING</b>Cours collectifs</span></a>
-</div>
-<nav><a href="#contact">Itinéraire</a><a href="#horaires">Horaires</a><a href="#tarifs">Tarifs</a></nav>
+<header class="haut"><img src="logo.png" alt="Serena Fitness"></header><div class="video"><video id="film" src="gestes.mp4" poster="gestes.jpg" autoplay muted loop playsinline preload="auto"></video><button type="button" id="son">🔊 Activer le son</button></div>
+<div class="grille"><a class="tuile grande" href="https://wa.me/221771220231" target="_blank" rel="noopener"><canvas class="obj" data-s="t1" width="260" height="260" aria-hidden="true"></canvas><span><b>RÉSERVER</b>Écrire sur WhatsApp</span></a><a class="tuile" href="https://share.google/RysuOvsRmuqmiXivs" target="_blank" rel="noopener"><canvas class="obj" data-s="t3" width="260" height="260" aria-hidden="true"></canvas><span><b>GOOGLE</b>Avis et photos</span></a><a class="tuile" href="https://www.instagram.com/serenafitnessdakar" target="_blank" rel="noopener"><canvas class="obj" data-s="t2" width="260" height="260" aria-hidden="true"></canvas><span><b>INSTAGRAM</b>@serenafitnessdakar</span></a><a class="tuile" href="https://www.tiktok.com/@serenafitnessdakar" target="_blank" rel="noopener"><canvas class="obj" data-s="t3" width="260" height="260" aria-hidden="true"></canvas><span><b>TIKTOK</b>@serenafitnessdakar</span></a><a class="tuile" href="https://www.facebook.com/share/1C87Z5fa3C/" target="_blank" rel="noopener"><canvas class="obj" data-s="t4" width="260" height="260" aria-hidden="true"></canvas><span><b>FACEBOOK</b>Actus de la salle</span></a><a class="tuile" href="#planning"><canvas class="obj" data-s="t5" width="260" height="260" aria-hidden="true"></canvas><span><b>PLANNING</b>Cours collectifs</span></a></div>
+<nav class="icones"><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Itinéraire</span></a><a href="#horaires"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Horaires</span></a><a href="#tarifs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg><span>Tarifs</span></a></nav>
 </div>
 <section class="page d" id="planning"><div class="tete"><a class="retour" href="#">‹ Retour</a><img src="logo.png" alt="Serena Fitness"></div><h2>PLANNING</h2><p style="font-size:12px;color:#aaa;margin-bottom:10px">Cours collectifs · octobre à décembre 2026</p>
 <div class="jours"></div><div class="scene"><div class="mot" id="mot"></div><canvas id="obj" width="540" height="420" aria-hidden="true"></canvas></div><div id="cours"></div></section>
@@ -188,11 +202,11 @@ body:not(.pret) #accueil *{animation:none!important}
 <div class="hor brille" style="--a:.5s;--r:1.6s">Lundi au vendredi<b>08h-13h · 16h-23h</b></div><div class="hor brille" style="--a:.65s;--r:1.9s">Samedi<b>08h-13h · 16h-20h</b></div></section>
 <section class="page" id="tarifs"><div class="tete"><a class="retour" href="#">‹ Retour</a><img src="logo.png" alt="Serena Fitness"></div><h2>TARIFS</h2>
 <div class="annuel"><div class="brille" style="--r:1.4s"></div><span>FORFAIT ANNUEL</span><b data-v="240000">240 000 F</b><canvas id="halt" width="250" height="200" aria-hidden="true"></canvas></div>
-<div class="prix"><div class="d" style="--a:0.30s">Semestriel<b data-v="125000">125 000 F</b></div><div class="v" style="--a:0.42s">Trimestriel<b data-v="65000">65 000 F</b></div><div class="d" style="--a:0.54s">Carnet 10 séances<b data-v="30000">30 000 F</b></div><div class="v" style="--a:0.66s">Mensualité<b data-v="25000">25 000 F</b></div><div class="d" style="--a:0.78s">Inscription<b data-v="25000">25 000 F</b></div><div class="v" style="--a:0.90s">Séance<b data-v="5000">5 000 F</b></div></div>
+<div class="prix"><div class="d" style="--a:0.30s">Semestriel<b data-v="125000">125 000 F</b></div><div class="v" style="--a:0.42s">Trimestriel<b data-v="65000">65 000 F</b></div><div class="d" style="--a:0.54s">Carnet 10 séances<b data-v="30000">30 000 F</b></div><div class="v" style="--a:0.66s">Mensualité<b data-v="25000">25 000 F</b></div><div class="d" style="--a:0.78s">Inscription<b data-v="20000">20 000 F</b></div><div class="v" style="--a:0.90s">Séance<b data-v="5000">5 000 F</b></div></div>
 <p class="suivi">SUIVI PERSONNALISÉ<br>Inscription 40 000 F · Mensualité 40 000 F</p></section>
 <section class="page" id="contact"><div class="tete"><a class="retour" href="#">‹ Retour</a><img src="logo.png" alt="Serena Fitness"></div><h2>NOUS TROUVER</h2><div class="plan"><div class="grid"></div><i class="onde" style="--a:.6s"></i><i class="onde" style="--a:1.4s"></i><i class="onde" style="--a:2.2s"></i><canvas id="pin" width="288" height="320" aria-hidden="true"></canvas></div>
 <div class="adresse"><b>OUEST FOIRE</b>en face du CICES</div>
-<a class="appel brille" style="--a:1.05s;--r:1.8s;background:#f6a015" href="https://www.google.com/maps/search/?api=1&query=Serena+Fitness+Ouest+Foire+Dakar" target="_blank" rel="noopener">Ouvrir Google Maps</a><a class="appel brille" style="--a:1.2s;--r:2.1s" href="tel:+221338206367">Appeler le 33 820 63 67</a><a class="appel brille" style="--a:1.35s;--r:2.4s" href="tel:+221771220231">Appeler le 77 122 02 31</a></section>
+<a class="appel brille" style="--a:1.05s;--r:1.8s;background:#f6a015" href="https://www.google.com/maps/search/?api=1&query=Serena+Fitness+Ouest+Foire+Dakar" target="_blank" rel="noopener">Ouvrir Google Maps</a><a class="appel brille" style="--a:1.2s;--r:2.1s" href="tel:+221338206367">Appeler le 33 820 63 67</a><a class="appel brille" style="--a:1.35s;--r:2.4s" href="tel:+221771220231">Appeler le 77 122 02 31</a><a class="appel brille" style="--a:1.5s;--r:2.7s;background:#fff;color:#1b1b1b" href="https://share.google/RysuOvsRmuqmiXivs" target="_blank" rel="noopener">Voir la salle sur Google</a></section>
 <footer>Réalisé par BASYRA GRAPHIC</footer>
 </main>
 <script>
@@ -260,6 +274,16 @@ if(location.hash.length>1){finir()}route();
 function f(t){requestAnimationFrame(f);if(document.body.classList.contains('sous')||!document.body.classList.contains('pret'))return;
 L.forEach(function(l){if(!l.im.naturalWidth)return;var n=Math.floor((t/1000/3.2+l.d)*48)%48;l.x.clearRect(0,0,260,260);l.x.drawImage(l.im,(n%8)*260,Math.floor(n/8)*260,260,260,0,0,260,260)})}
 requestAnimationFrame(f)})();
+</script>
+<script>
+(function(){var f=document.getElementById('film'),b=document.getElementById('son');
+function maj(){b.textContent=f.muted?'🔊 Activer le son':'🔇 Couper le son'}
+b.onclick=function(){f.muted=!f.muted;if(!f.muted)f.play().catch(function(){});maj()};
+f.play&&f.play().catch(function(){});
+var i=document.querySelector('#intro button');if(i)i.addEventListener('click',function(){f.muted=false;f.play().then(maj).catch(function(){f.muted=true;f.play();maj()})});
+document.addEventListener('visibilitychange',function(){if(document.hidden)f.pause();else if(!document.body.classList.contains('sous'))f.play().catch(function(){})});
+addEventListener('hashchange',function(){if(document.body.classList.contains('sous')){f.pause()}else f.play().catch(function(){})});
+maj()})();
 </script>
 </body>
 </html>
